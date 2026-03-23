@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body,html{
+margin:0;height:100%;font-family:sans-serif;overflow:hidden;
+}
+
+/* Background */
+body{
+background:
+linear-gradient(rgba(10,10,30,0.6),rgba(10,10,30,0.7)),
+url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+background-size:cover;
+background-position:center;
+display:flex;justify-content:center;align-items:center;
+}
+
+/* Card */
+.card{
+width:90%;max-width:420px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+border-radius:20px;
+padding:25px;
+text-align:center;
+color:white;
+transition:0.6s;
+}
+
+.hidden{
+opacity:0;
+transform:translateY(40px);
+pointer-events:none;
+}
+
+h2{font-size:clamp(24px,5vw,36px);}
+p{font-size:clamp(16px,4vw,20px);line-height:1.5;}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+border:none;border-radius:25px;
+background:white;color:black;
+cursor:pointer;
+}
+
+/* subtle stars */
+.star{
+position:absolute;width:2px;height:2px;
+background:white;opacity:0.7;
+animation:blink 2s infinite;
+}
+@keyframes blink{
+0%,100%{opacity:0.2;}50%{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bg" loop src="https://cdn.pixabay.com/download/audio/2022/03/24/audio_4c0b9f5fbe.mp3"></audio>
+<audio id="click" src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_c3c8b5c5d2.mp3"></audio>
+
+<div class="card" id="home">
+<h2>Ohh my babay</h2>
+<p>This one really matters</p>
+<button onclick="start()">Continue</button>
+</div>
+
+<div class="card hidden" id="msg">
+<p>
+I know I haven not always treated you the way you deserve, and I am genuinely sorry for that. I am learning, growing, and trying to become better every day because you matter to me deeply, and I want to make you feel valued, loved, and secure always.
+</p>
+</div>
+
+<script>
+function start(){
+let bg=document.getElementById("bg");
+bg.volume=0.4;
+bg.play().catch(()=>{});
+
+document.getElementById("home").classList.add("hidden");
+document.getElementById("msg").classList.remove("hidden");
+}
+
+// stars
+for(let i=0;i<60;i++){
+let s=document.createElement("div");
+s.className="star";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+document.body.appendChild(s);
+}
+
+document.body.addEventListener("click",()=>{
+let c=document.getElementById("click");
+c.currentTime=0;
+c.play();
+});
+</script>
+
+</body>
+</html>
